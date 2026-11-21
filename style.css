@@ -1,7 +1,31 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 body {
-    background-color: #343A40;
+    --cor-fundo: #343a40;
+    --cor-primaria: #212529;
+    --cor-texto: aliceblue;
+    --cor-borda: #495057;
+    --cor-fundo-tecs: #303233;
+    --cor-destaque: rgb(121,152,255);
+    --cor-fundo-prioridadebaixa: #24382b ;
+    --cor-fundo-prioridademedia: #383526;
+    --cor-fundo-prioridadealta: #34262C;
+    --cor-borda-temas: whitesmoke;
+
+    background-color: var(--cor-fundo);
+}
+
+body.tema-claro {
+    --cor-fundo: #f5f5f5;
+    --cor-primaria: #ffffff;
+    --cor-texto: #212529;
+    --cor-borda: #dee2e6;
+    --cor-fundo-tecs: #e9ecef;
+    --cor-destaque: #4263eb;
+    --cor-fundo-prioridadebaixa: #b9ffd2;
+    --cor-fundo-prioridademedia: #fdf6d1;
+    --cor-fundo-prioridadealta: #fdcbcb;
+    --cor-borda-temas: #4263eb;
 }
 
 .pagina {
@@ -12,11 +36,19 @@ body {
 }
 
 .cabecalho {
-    color: rgb(121, 152, 255);
+    color: var(--cor-destaque);
     display: flex;
     margin-bottom: 20px;
     justify-content: space-between;
     align-items: center;
+}
+
+.btn-config {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    font-size: 18px;
+    transform: translateY(6px);
 }
 
 .painel-tarefas {
@@ -25,7 +57,7 @@ body {
     justify-content: space-evenly;
     height: 80px;
     margin-bottom: 30px;
-    background-color: #212529;
+    background-color: var(--cor-primaria);
     border-radius: 5px;
     box-shadow: 0 0 4px black;
 }
@@ -36,14 +68,22 @@ body {
     flex-direction: column;
     align-items: center;
 }
+.painel-total.oculto,
+.painel-completed.oculto,
+.painel-pending.oculto{
+    filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
 
 .contador-total, .contador-completed, .contador-pending {
-    color: rgb(121, 152, 255);
+    color: var(--cor-destaque);
     font-size: 30px;
 }
 
 .total-taref, .completed-taref, .pending-taref {
-    color: aliceblue;
+    color: var(--cor-texto);
     font-size: 14px;
     margin-top: 4px;
 }
@@ -56,8 +96,8 @@ body {
 }
 
 .tarefa {
-    background-color: #212529;
-    border: 1px solid #495057;
+    background-color: var(--cor-primaria);
+    border: 1px solid var(--cor-borda);
     border-radius: 5px;
     height: 40px;
     flex: 1;
@@ -66,10 +106,10 @@ body {
 .btn-add {
     width: 80px;
     font-size: 15px;
-    background-color: rgb(121, 152, 255);
+    background-color: var(--cor-destaque);
     border: none;
     border-radius: 5px;
-    color: aliceblue;
+    color: var(--cor-texto);
 }
 
 .filtros {
@@ -101,8 +141,8 @@ body {
 .search-tasks {
     display: flex;
     margin-left: auto;
-    background-color: #212529;
-    border: 1px solid #495057;
+    background-color: var(--cor-primaria);
+    border: 1px solid var(--cor-borda);
     border-radius: 5px;
 }
 
@@ -132,18 +172,18 @@ body {
 #select-prioridades,
 #select-categorias {
     width: 120px;
-    background-color: #212529;
-    border: 1px solid #495057;
+    background-color: var(--cor-primaria);
+    border: 1px solid var(--cor-borda);
     border-radius: 5px;
 }
 
 input, select {
-    color: aliceblue;
+    color: var(--cor-texto);
     padding-left: 8px;
 }
 
 i {
-    color: white;
+    color: var(--cor-texto);
 }
 
 button, select, i{
@@ -174,11 +214,11 @@ dialog::backdrop{
 #janela-tarefa[open] {
     display: flex;
     flex-direction: column;
-    background-color: #343A40;
+    background-color: var(--cor-fundo);
     width: 600px;
     height: 250px;
-    color: aliceblue;
-    border: 1px solid #495057;
+    color: var(--cor-texto);
+    border: 1px solid var(--cor-borda);
     border-radius: 5px;
 }
 
@@ -197,14 +237,14 @@ dialog::backdrop{
 }
 
 #descricao-tarefa {
-    background-color: #212529;
-    color: aliceblue;
+    background-color: var(--cor-primaria);
+    color: var(--cor-texto);
     resize: none;
     height: 70px;
     margin-top: 20px;
     font-size: 15px;
     border-radius: 5px;
-    border: 1px solid #495057;
+    border: 1px solid var(--cor-borda);
 }
 
 .dialog-filtros {
@@ -215,12 +255,12 @@ dialog::backdrop{
 
 #categoria-tarefa,
 #prioridade-tarefa {
-    background-color: #212529;
-    color: aliceblue;
+    background-color: var(--cor-primaria);
+    color: var(--cor-texto);
     width: 120px;
     height: 35px;
     border-radius: 5px;
-    border: 1px solid #495057;
+    border: 1px solid var(--cor-borda);
     margin-top: 20px;
 }
 
@@ -228,11 +268,11 @@ dialog::backdrop{
 #btn-cancelar {
     width: 80px;
     height: 30px;
-    border: 1px solid #495057;
+    border: 1px solid var(--cor-borda);
     border-radius: 5px;
     font-size: 17px;
-    background-color: #212529;
-    color: aliceblue;
+    background-color: var(--cor-primaria);
+    color: var(--cor-texto);
 }
 
 #btn-salvar:active,
@@ -244,7 +284,7 @@ dialog::backdrop{
     list-style: none;
     margin-top: 50px;
     padding: 0;
-    background-color: #212529;
+    background-color: var(--cor-primaria);
     border-radius: 5px;
     box-shadow: 0 0 4px black;
 }
@@ -282,7 +322,7 @@ dialog::backdrop{
     padding: 20px 15px;
     align-items: center;
     gap: 12px;
-    border-bottom: 1px solid #495057;
+    border-bottom: 1px solid var(--cor-borda);
 }
 
 .item-tarefa:last-child {
@@ -295,7 +335,7 @@ dialog::backdrop{
 }
 
 .nome-span {
-    color: aliceblue;
+    color: var(--cor-texto);
     font-size: 18px;
     text-transform: uppercase;
 }
@@ -329,17 +369,17 @@ dialog::backdrop{
 }
 
 .prioridade-span.baixo {
-    background-color: #24382b;
+    background-color: var(--cor-fundo-prioridadebaixa);
     color: #4ADE80;
 }
 
 .prioridade-span.médio {
-    background-color: #383526;
+    background-color: var(--cor-fundo-prioridademedia);
     color: #FFC107;
 }
 
 .prioridade-span.alto {
-    background-color: #34262C;
+    background-color: var(--cor-fundo-prioridadealta);
     color: #DC3545;
 }
 
@@ -350,15 +390,15 @@ dialog::backdrop{
 
 .janela-sim-nao {
     width: 250px;
-    height: 90px;
+    height: 100px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     align-items: center;
-    border: 1px solid #495057;
+    border: 1px solid var(--cor-borda);
     border-radius: 10px;
-    background-color: #212529;
-    color: aliceblue;
+    background-color: var(--cor-primaria);
+    color: var(--cor-texto);
     font-family: sans-serif;
     box-shadow: 0 5px 15px rgba(0,0,0,0.4);
 }
@@ -367,7 +407,7 @@ dialog::backdrop{
     font-size: 14px;
     font-weight: 600;
     text-transform: uppercase;
-    
+    text-align: center;
 }
 
 .div-sim-nao {
@@ -378,7 +418,7 @@ dialog::backdrop{
 .button-sim:hover,
 .button-nao:hover{
     transform: scale(1.05);
-    background-color: #495057;
+    background-color: var(--cor-borda);
 }
 
 .button-sim:focus-visible,
@@ -393,6 +433,290 @@ dialog::backdrop{
     width: 80px;
     height: 30px;
     border: none;
-    background-color: #343A40;
-    color: aliceblue;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+}
+
+
+.janela-config {
+    width: 600px;
+    height: 700px;
+    border: 1px solid var(--cor-borda);
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+    background-color: var(--cor-primaria);
+    border-radius: 10px;
+    color: var(--cor-texto);
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.janela-config:not([open]) {
+    display: none;
+}
+
+.janela-config::-webkit-scrollbar {
+    width: 7px;
+}
+
+.janela-config::-webkit-scrollbar-track {
+    background-color: var(--cor-primaria);
+    border-radius: 8px;
+}
+
+.janela-config::-webkit-scrollbar-thumb {
+    background-color: var(--cor-fundo);
+    border-radius: 10px;
+}
+
+.janela-config::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(175, 175, 175);
+}
+
+.cabecalho-cfg {
+    display: flex;
+    align-items: center;
+}
+
+.cabecalho-cfg button {
+    background-color: transparent;
+    border: none;
+    margin-left: auto;
+    font-size: 15px;
+}
+
+.temas {
+    display: flex;
+    gap: 18px;
+}
+
+.temas img{
+    width: 120px;
+    height: auto;
+    border-radius: 10px;
+}
+
+.temas button{
+    background-color: transparent;
+    border: none;
+    border-radius: 10px;
+    padding: 0;
+}
+
+.confirmacoes,
+.preferencias,
+.sobre {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.opcao-confirmacao,
+.opcao-preferencia {
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-excluir-tudo {
+    width: 85px;
+    height: 25px;
+    border-radius: 10px;
+    border: none;
+    color: #DC3545;
+    background-color: var(--cor-fundo-prioridadealta);
+    display: flex;
+    align-items: center;
+}
+
+.btn-excluir-tudo:hover {
+    scale: 1.05;
+    transition: 0.2s;
+}
+
+/* TOGGLE SWTICH */
+
+.toggle {
+    display: inline-block;
+    width: 42px;
+    height: 23px;
+    background-color: gray;
+    border-radius: 10px;
+    position: relative;
+}
+
+.toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider{
+    position: absolute;
+    inset: 0;
+    background-color: #777;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.slider::before {
+    content: "";
+    position: absolute;
+    width: 17px;
+    height: 17px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.toggle input:checked + .slider {
+    background-color: var(--cor-destaque);
+}
+
+.toggle input:checked + .slider::before {
+    transform: translateX(19px);
+}
+
+.toggle input:focus-visible + .slider {
+    outline: 2px solid var(--cor-destaque);
+    outline-offset: 3px;
+}
+
+/* TOGGLE SWTICH */
+
+
+.sobre-msg {
+    font-size: 15px;
+    margin: 0;
+}
+
+.tecs {
+    font-size: 13px;
+    background-color: var(--cor-fundo-tecs);
+    border-radius: 10px;
+    padding: 5px;
+    margin: 2px;
+    font-weight: bold;
+}
+
+.nome-dev {
+    font-style: italic;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.devby h4 {
+    margin-bottom: 5px;
+}
+
+.devby {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.links a {
+    font-size: 14px;
+    text-decoration: none;
+    color: var(--cor-texto);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.links a:hover span,
+.links a:hover i:last-child {
+    color: #7998ff;
+    transition: 0.2s;
+}
+
+.links a i {
+    color: inherit;
+}
+
+.janela-config footer {
+    display: flex;
+    justify-content: center;
+    margin-top: auto;
+}
+
+.footer {
+    display: flex;
+    font-size: 10px;
+    margin-bottom: 0;
+}
+
+
+/* EFEITO JANELA FECHANDO */
+
+.janela-config,
+.janela-sim-nao,
+#janela-tarefa {
+    opacity: 0;
+    transform: scale(0.95);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.janela-config[open],
+.janela-sim-nao[open],
+#janela-tarefa[open] {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.janela-config.fechando,
+.janela-sim-nao.fechando,
+#janela-tarefa.fechando {
+    opacity: 0;
+    transform: scale(0.95);
+}
+
+/* EFEITO JANELA FECHANDO */
+
+
+/* EFEITO JANELA ABRINDO */
+
+@starting-style {
+    .janela-config[open],
+    .janela-sim-nao[open],
+    #janela-tarefa[open]{
+        opacity: 0;
+        transform: scale(0.95);
+    }
+}
+
+/* EFEITO JANELA ABRINDO */
+
+.tema-opcao img {
+    display: block;
+}
+
+.tema-opcao.selecionado {
+    box-shadow: 0px 0px 12px 3px var(--cor-borda-temas);
+}
+
+
+body.tema-claro .painel-tarefas {
+    box-shadow: 0 0 4px gray;
+}
+
+body.tema-claro .areaTarefas {
+    box-shadow: 0 0 4px gray;
+}
+
+body.tema-claro .mensagem-vazia,
+body.tema-claro .icone-prancheta {
+    color: #212529;
 }

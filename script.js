@@ -5,7 +5,7 @@ const botaoLimparFiltros = document.querySelector(".limpar-filtros");
 
 //  DIALOG
 
-const janela = document.querySelector("#janela-tarefa");
+const janelaAdd = document.querySelector("#janela-tarefa");
 const botaoSalvar = document.querySelector("#btn-salvar");
 const botaoCancelar = document.querySelector("#btn-cancelar");
 
@@ -18,8 +18,6 @@ const categoriaTarefa = document.querySelector("#categoria-tarefa");
 
 //   FILTROS
 
-const filtros = document.querySelector(".filtros");
-
 const filtroStatusTarefas = document.querySelector("#select-tarefas");
 const filtroPrioridades = document.querySelector("#select-prioridades");
 const filtroCategorias = document.querySelector("#select-categorias");
@@ -27,9 +25,37 @@ const filtroPesquisa = document.querySelector(".input-search");
 
 //   FILTROS
 
+
+// TEMA
+
+const botoesTema = document.querySelectorAll(".tema-opcao");
+
+//
+
+// CONFIGURAÇOES
+
+const janelaConfig = document.querySelector(".janela-config");
+const btnConfig = document.querySelector(".btn-config");
+const btnFechar = document.querySelector(".btn-fechar");
+const ocultarConcluidas = document.querySelector("#ocultar-concluidas");
+
+const confirmarExclusao = document.querySelector("#confirmar-exclusao"); 
+confirmarExclusao.checked = true;
+
+
+const ocultarindicadores = document.querySelector("#ocultar-indicadores");
+
+const btnExcluirTudo = document.querySelector(".btn-excluir-tudo");
+
+// CONFIGURAÇOES
+
 const listaTarefas = [];
 
 let tarefaEmEdicao = null;
+
+let acaoExclusao = "";
+
+let tarefaParaExcluir = null;
 
 const contadorTotalTarefas = document.querySelector(".contador-total");
 const contadorCompletedTarefas = document.querySelector(".contador-completed");
@@ -51,17 +77,89 @@ function atualizaPainel () {
     contadorPendingTarefas.textContent = listaTarefas.length - contador;
 }
 
+function fecharJanela(janela) {
+    janela.classList.add("fechando");
+
+    setTimeout(() => {
+        janela.close();
+        janela.classList.remove("fechando")
+    }, 200);
+}
+
 botaoAdicionar.addEventListener("click", () => {
     if(tarefa.value.trim() === "") {
         alert('Escreva alguma tarefa.')
         return;
     }
 
-    janela.showModal();
+
+    janelaAdd.showModal();
 })
 
 botaoCancelar.addEventListener("click", () => {
-    janela.close();
+    
+    fecharJanela(janelaAdd);
+})
+
+btnFechar.addEventListener("click", () => {
+    
+    fecharJanela(janelaConfig);
+})
+
+btnConfig.addEventListener("click", () => {
+    janelaConfig.showModal();
+});
+
+
+janelaConfig.addEventListener("click", (evento) => {
+    const areaConfig = janelaConfig.getBoundingClientRect();
+
+    if(
+        evento.clientX < areaConfig.left ||
+        evento.clientX > areaConfig.right ||
+        evento.clientY < areaConfig.top ||
+        evento.clientY > areaConfig.bottom
+    ) {
+        fecharJanela(janelaConfig);
+    }
+});
+
+botoesTema.forEach((botao) => {
+    botao.addEventListener("click", () => {
+
+        botoesTema.forEach((botao) => {
+            botao.classList.remove("selecionado");
+        })
+
+        botao.classList.add("selecionado");
+
+        const preferenciaSistema = window.matchMedia("(prefers-color-scheme:light)");
+
+        if(botao.dataset.tema === "claro") {
+            document.body.classList.add("tema-claro");
+        } else if (botao.dataset.tema === "escuro") {
+            document.body.classList.remove("tema-claro");
+        } else if (botao.dataset.tema === "automatico"){
+            document.body.classList.toggle(
+                "tema-claro",
+                preferenciaSistema.matches
+            );
+        }
+    });
+
+});
+
+btnExcluirTudo.addEventListener("click", () => {
+    if (listaTarefas.length === 0) {
+        return;
+    }
+
+    acaoExclusao = "todas";
+
+    const paragrafoJanelaSouN = janelaSimOuNao.querySelector("p");
+    paragrafoJanelaSouN.textContent = "Tem certeza de que deseja excluir todas as tarefas?";
+
+    janelaSimOuNao.showModal();
 })
 
 botaoLimparFiltros.addEventListener("click", () => {
@@ -70,7 +168,7 @@ botaoLimparFiltros.addEventListener("click", () => {
     filtroCategorias.value = "todas-categorias";
     filtroPesquisa.value = "";
 
-    aplicarFiltros()
+    aplicarFiltros();
 })
 
 botaoSalvar.addEventListener("click", () => {
@@ -90,7 +188,7 @@ botaoSalvar.addEventListener("click", () => {
         tarefaEmEdicao.categoria = categoriaTarefa.value;
 
         aplicarFiltros();
-        janela.close();
+        fecharJanela(janelaAdd);
 
         return;
     };
@@ -106,19 +204,75 @@ botaoSalvar.addEventListener("click", () => {
 
     listaTarefas.push(novaTarefa);
 
-    atualizaPainel()
+    atualizaPainel();
 
     filtroStatusTarefas.value = "todas-tarefas";
     filtroPrioridades.value = "todas-prioridades";
     filtroCategorias.value = "todas-categorias";
     filtroPesquisa.value = "";
     
-    aplicarFiltros()
+    aplicarFiltros();
 
-    janela.close();
+    fecharJanela(janelaAdd);
 
     
 })
+
+
+// JANELA SIM OU NAO //
+
+const janelaSimOuNao = document.createElement("dialog");  
+janelaSimOuNao.classList.add("janela-sim-nao");
+
+const mensagemConfirma = document.createElement("p");
+mensagemConfirma.classList.add("msg-confirma");
+mensagemConfirma.textContent = "Deseja excluir essa tarefa?"
+
+const buttonSim = document.createElement("button");
+buttonSim.classList.add("button-sim");
+buttonSim.textContent = "Sim";
+
+const buttonNao = document.createElement("button");
+buttonNao.classList.add("button-nao");
+buttonNao.textContent = "Não";
+
+const divButtonsSouN = document.createElement("div");
+divButtonsSouN.classList.add("div-sim-nao");
+            
+divButtonsSouN.appendChild(buttonSim);
+divButtonsSouN.appendChild(buttonNao);
+
+janelaSimOuNao.appendChild(mensagemConfirma);
+janelaSimOuNao.appendChild(divButtonsSouN);
+
+document.body.appendChild(janelaSimOuNao);
+
+
+buttonNao.addEventListener("click", () => {
+    fecharJanela(janelaSimOuNao);
+               
+    acaoExclusao = "";
+    tarefaParaExcluir = null;
+})
+
+buttonSim.addEventListener("click", () => {
+
+    if (acaoExclusao === "individual") {
+        const indice = listaTarefas.indexOf(tarefaParaExcluir); // Pega o indice da listaTarefas da tarefaAtual
+        listaTarefas.splice(indice, 1); // remove o elemento recebendo como parametro a posição de onde começara e a quantidade que sera removida
+
+    } else if (acaoExclusao === "todas") {
+        listaTarefas.length = 0;
+
+    }
+
+atualizaPainel();
+aplicarFiltros();
+
+fecharJanela(janelaSimOuNao);
+})
+
+// JANELA SIM OU NAO //
 
 
 function renderizarTarefas(lista) {
@@ -146,6 +300,10 @@ function renderizarTarefas(lista) {
     for(let i = 0; i < lista.length; i++) {
         const tarefaAtual = lista[i];
 
+        if ( ocultarConcluidas.checked && tarefaAtual.concluida) {
+            continue;
+        }
+
         const novoItem = document.createElement("li"); // LISTA
         novoItem.classList.add("item-tarefa");
 
@@ -159,8 +317,6 @@ function renderizarTarefas(lista) {
         atualizaPainel()
 
         aplicarFiltros();
-
-        nomeSpan.classList.toggle("concluida", checkBox.checked);
         })
 
         const nomeSpan = document.createElement("span"); // SPAN PRA GUARDAR O NOME DA TAREFA
@@ -188,7 +344,7 @@ function renderizarTarefas(lista) {
             prioridadeTarefa.value = tarefaAtual.prioridade; 
             categoriaTarefa.value =  tarefaAtual.categoria;
 
-            janela.showModal();
+            janelaAdd.showModal();
         })
 
         const botaoLixeira = document.createElement("button"); // BUTTON LIXEIRA
@@ -197,54 +353,20 @@ function renderizarTarefas(lista) {
         botaoLixeira.classList.add("button-lixeira");
 
         botaoLixeira.addEventListener("click", () => {
-            const janelaSimOuNao = document.createElement("dialog");  // JANELA SIM OU NAO
-            janelaSimOuNao.classList.add("janela-sim-nao");
+            acaoExclusao = "individual";
+            tarefaParaExcluir = tarefaAtual;
 
-            const mensagemConfirma = document.createElement("p");
-            mensagemConfirma.classList.add("msg-confirma");
-            mensagemConfirma.textContent = "Deseja excluir essa tarefa?"
-
-            const buttonSim = document.createElement("button");
-            buttonSim.classList.add("button-sim");
-            buttonSim.textContent = "Sim";
-
-            const buttonNao = document.createElement("button");
-            buttonNao.classList.add("button-nao");
-            buttonNao.textContent = "Não";
-
-            const divButtonsSouN = document.createElement("div");
-            divButtonsSouN.classList.add("div-sim-nao");
-            
-            divButtonsSouN.appendChild(buttonSim);
-            divButtonsSouN.appendChild(buttonNao);
-
-            janelaSimOuNao.appendChild(mensagemConfirma);
-            janelaSimOuNao.appendChild(divButtonsSouN);
-
-            document.body.appendChild(janelaSimOuNao);
-
-            janelaSimOuNao.showModal();
-
-            janelaSimOuNao.addEventListener("close", () => {
-                janelaSimOuNao.remove();
-            })
-
-            buttonNao.addEventListener("click", () => {
-                janelaSimOuNao.close();
-
-                
-                return;
-            })
-
-            buttonSim.addEventListener("click", () => {
+            if (confirmarExclusao.checked === false) {
                 const indice = listaTarefas.indexOf(tarefaAtual); // Pega o indice da listaTarefas da tarefaAtual
                 listaTarefas.splice(indice, 1); // remove o elemento recebendo como parametro a posição de onde começara e a quantidade que sera removida
 
                 atualizaPainel();
                 aplicarFiltros();
 
-                janelaSimOuNao.close();
-            })
+                
+            } else {
+                janelaSimOuNao.showModal();
+            }
         })
 
         const iconeLixeira = document.createElement("i"); // ICONE LIXEIRA
@@ -272,7 +394,7 @@ function renderizarTarefas(lista) {
 }
 
 
-janela.addEventListener("close" , () => {
+janelaAdd.addEventListener("close" , () => {
     prioridadeTarefa.value = "todas-prioridades";
     categoriaTarefa.value = "todas-categorias";
     descricaoTarefa.value = "";
@@ -316,3 +438,20 @@ filtroCategorias.addEventListener("change", aplicarFiltros);
 
 filtroPesquisa.addEventListener("input", aplicarFiltros);
 
+ocultarConcluidas.addEventListener("change", aplicarFiltros);
+
+const painelTotal = document.querySelector(".painel-total");
+const painelPendings = document.querySelector(".painel-pending");
+const painelCompleteds = document.querySelector(".painel-completed");
+
+ocultarindicadores.addEventListener("change", () => {
+    if (ocultarindicadores.checked) {
+        painelTotal.classList.add("oculto");
+        painelPendings.classList.add("oculto");
+        painelCompleteds.classList.add("oculto");
+    } else {
+        painelTotal.classList.remove("oculto");
+        painelPendings.classList.remove("oculto");
+        painelCompleteds.classList.remove("oculto");
+    }
+})

@@ -14,7 +14,9 @@
 
         <header class="cabecalho">
             <h1>Advanced To-Do List</h1>
-            <i class="fa-solid fa-gear"></i>
+            <button type="button" class="btn-config" aria-label="Abrir Configurações">
+                <i class="fa-solid fa-gear"></i>
+            </button>
         </header>
             
         <main>
@@ -118,7 +120,138 @@
             </div>
         </dialog>
 
+        <dialog class="janela-config">
+            <div class="cabecalho-cfg">
+                <h2 class="titulo-cfg">Configurações</h2>
+                <button class="btn-fechar">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <section class="config-tema">
+                <h3>Tema</h3>
+            
+                <div class="temas">
+                    <div class="tema-escuro">
+                        <button class="tema-opcao selecionado" data-tema="escuro">
+                            <img src="Imagens/tema-escuro.png" alt="Tema escuro">
+                        </button>
+                    </div>
+                    
+                    <div class="tema-claro" data-tema="claro">
+                        <button class="tema-opcao" data-tema="claro">
+                            <img src="Imagens/tema-claro.png" alt="Tema claro">
+                        </button>
+                    </div>
+
+                    <div class="tema-automatico">
+                        <button class="tema-opcao" data-tema="automatico">
+                            <img src="Imagens/tema-automatico.png" alt="Tema automatico">
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="config-confirmacoes">
+                <h3>Confirmações e Dados</h3>
+                
+                <div class="confirmacoes">
+                    <div class="opcao-confirmacao">
+                        <label for="confirmar-exclusao">
+                            Confirmar antes de excluir uma tarefa
+                        </label>
+
+                        <label class="toggle">
+                            <input type="checkbox" id="confirmar-exclusao">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="opcao-confirmacao">
+                        <label >
+                            Excluir todas as tarefas
+                        </label>
+                        <button class="btn-excluir-tudo">Excluir tudo</button>
+                    </div>
+                
+                </div>
+
+            </section>
+
+            <section class="config-preferencias">
+                <h3>Preferências</h3>
+
+                <div class="preferencias">
+                    <div class="opcao-preferencia">
+                        <label for="ocultar-concluidas">
+                            Ocultar tarefas concluidas
+                        </label>
+
+                        <label class="toggle">
+                            <input type="checkbox" id="ocultar-concluidas">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="opcao-preferencia">
+                        <label for="ocultar-indicadores">
+                            Ocultar indicadores do painel
+                        </label>
+
+                        <label class="toggle">
+                            <input type="checkbox" id="ocultar-indicadores">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <section class="config-sobreoapp">
+                <h3>Sobre o app</h3>
+
+                <div class="sobre">
+                    <div>
+                        <p class="sobre-msg">
+                        Um gerenciador de tarefas desenvolvido para facilitar a organização diária,
+                        permitindo criar, editar, excluir, categorizar e acompanhar tarefas por meio
+                        de filtros e indicadores.
+                        </p>
+                    </div>
+
+                    <div class="tecnologias">
+                        <h4>Tecnologias utilizadas</h4>
+                        <span class="tecs">HTML5</span>
+                        <span class="tecs">CSS3</span>
+                        <span class="tecs">JavaScript</span>
+                        <span class="tecs">LocalStorage</span>
+                    </div>
+
+                    <div class="devby">
+                        <h4>Desenvolvido por</h4>
+                        <span class="nome-dev">Nicolas Arcanjo</span>
+                        <div class="links">   
+                            <a href="https://github.com/NicolasAzzali" target="blank" rel="noopener noreferrer">
+                                <i class="fa-brands fa-github"></i>
+                                <span>GitHub</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                            
+                            <a href="https://www.linkedin.com/in/nicolas-arcanjo/" target="blank" rel="noopener noreferrer">
+                                <i class="fa-brands fa-linkedin-in"></i>
+                                <span>LinkedIn</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+
+                        </div>
+                    </div>
+                </div>    
+            </section>
+
+            <footer>
+                <p class="footer">© 2026 - Advanced To-Do List</p>
+            </footer>
+        </dialog>
     </div>
 
 </body>
-</html>     
+</html>
