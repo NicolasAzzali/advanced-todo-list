@@ -13,6 +13,10 @@ const descricaoTarefa = document.querySelector("#descricao-tarefa");
 const prioridadeTarefa = document.querySelector("#prioridade-tarefa");
 const categoriaTarefa = document.querySelector("#categoria-tarefa");
 
+const painelTotal = document.querySelector(".painel-total");
+const painelPendings = document.querySelector(".painel-pending");
+const painelCompleteds = document.querySelector(".painel-completed");
+
 //   DIALOG
 
 
@@ -51,6 +55,7 @@ const btnExcluirTudo = document.querySelector(".btn-excluir-tudo");
 
 const listaTarefas = [];
 
+
 let tarefaEmEdicao = null;
 
 let acaoExclusao = "";
@@ -60,6 +65,13 @@ let tarefaParaExcluir = null;
 const contadorTotalTarefas = document.querySelector(".contador-total");
 const contadorCompletedTarefas = document.querySelector(".contador-completed");
 const contadorPendingTarefas = document.querySelector(".contador-pending");
+
+//start aplication 
+recuperarTarefas();
+carregarConfigurações();
+atualizaPainel();
+aplicarFiltros();
+
 
 function atualizaPainel () {
     contadorTotalTarefas.textContent = listaTarefas.length;
@@ -77,6 +89,24 @@ function atualizaPainel () {
     contadorPendingTarefas.textContent = listaTarefas.length - contador;
 }
 
+function escondePainel() {
+    if (ocultarindicadores.checked) {
+        painelTotal.classList.add("oculto");
+        painelPendings.classList.add("oculto");
+        painelCompleteds.classList.add("oculto");
+    } else {
+        painelTotal.classList.remove("oculto");
+        painelPendings.classList.remove("oculto");
+        painelCompleteds.classList.remove("oculto");
+    }
+}
+
+ocultarindicadores.addEventListener("change", () => {
+    
+    escondePainel();
+    salvarConfiguracoes();
+})
+
 function fecharJanela(janela) {
     janela.classList.add("fechando");
 
@@ -91,7 +121,6 @@ botaoAdicionar.addEventListener("click", () => {
         alert('Escreva alguma tarefa.')
         return;
     }
-
 
     janelaAdd.showModal();
 })
@@ -124,30 +153,37 @@ janelaConfig.addEventListener("click", (evento) => {
     }
 });
 
+function aplicarTema(tema) {
+    botoesTema.forEach((botao) => {
+        botao.classList.remove("selecionado");
+
+        if (botao.dataset.tema === tema) {
+            botao.classList.add("selecionado");
+        }
+    })
+
+    const preferenciaSistema = window.matchMedia("(prefers-color-scheme:light)");
+
+    if(tema === "claro") {
+        document.body.classList.add("tema-claro");
+    } else if (tema === "escuro") {
+        document.body.classList.remove("tema-claro");
+    } else if (tema === "automatico"){
+        document.body.classList.toggle(
+        "tema-claro",
+        preferenciaSistema.matches
+    )};
+}
+
 botoesTema.forEach((botao) => {
     botao.addEventListener("click", () => {
 
-        botoesTema.forEach((botao) => {
-            botao.classList.remove("selecionado");
-        })
-
-        botao.classList.add("selecionado");
-
-        const preferenciaSistema = window.matchMedia("(prefers-color-scheme:light)");
-
-        if(botao.dataset.tema === "claro") {
-            document.body.classList.add("tema-claro");
-        } else if (botao.dataset.tema === "escuro") {
-            document.body.classList.remove("tema-claro");
-        } else if (botao.dataset.tema === "automatico"){
-            document.body.classList.toggle(
-                "tema-claro",
-                preferenciaSistema.matches
-            );
-        }
+        aplicarTema(botao.dataset.tema);
+        salvarConfiguracoes();
     });
 
 });
+
 
 btnExcluirTudo.addEventListener("click", () => {
     if (listaTarefas.length === 0) {
@@ -189,6 +225,7 @@ botaoSalvar.addEventListener("click", () => {
 
         aplicarFiltros();
         fecharJanela(janelaAdd);
+        salvarTarefas(listaTarefas);
 
         return;
     };
@@ -205,6 +242,7 @@ botaoSalvar.addEventListener("click", () => {
     listaTarefas.push(novaTarefa);
 
     atualizaPainel();
+    salvarTarefas(listaTarefas);
 
     filtroStatusTarefas.value = "todas-tarefas";
     filtroPrioridades.value = "todas-prioridades";
@@ -214,8 +252,6 @@ botaoSalvar.addEventListener("click", () => {
     aplicarFiltros();
 
     fecharJanela(janelaAdd);
-
-    
 })
 
 
@@ -266,6 +302,7 @@ buttonSim.addEventListener("click", () => {
 
     }
 
+salvarTarefas(listaTarefas);
 atualizaPainel();
 aplicarFiltros();
 
@@ -314,7 +351,8 @@ function renderizarTarefas(lista) {
 
         checkBox.addEventListener("change", () => {
         tarefaAtual.concluida = checkBox.checked; // MARCA/ DESMARCA O CHECKBOX
-        atualizaPainel()
+        salvarTarefas(listaTarefas);
+        atualizaPainel();
 
         aplicarFiltros();
         })
@@ -360,6 +398,7 @@ function renderizarTarefas(lista) {
                 const indice = listaTarefas.indexOf(tarefaAtual); // Pega o indice da listaTarefas da tarefaAtual
                 listaTarefas.splice(indice, 1); // remove o elemento recebendo como parametro a posição de onde começara e a quantidade que sera removida
 
+                salvarTarefas(listaTarefas);
                 atualizaPainel();
                 aplicarFiltros();
 
@@ -438,20 +477,70 @@ filtroCategorias.addEventListener("change", aplicarFiltros);
 
 filtroPesquisa.addEventListener("input", aplicarFiltros);
 
-ocultarConcluidas.addEventListener("change", aplicarFiltros);
+ocultarConcluidas.addEventListener("change", () => {
+    aplicarFiltros();
+    salvarConfiguracoes();
+});
 
-const painelTotal = document.querySelector(".painel-total");
-const painelPendings = document.querySelector(".painel-pending");
-const painelCompleteds = document.querySelector(".painel-completed");
+confirmarExclusao.addEventListener("change", salvarConfiguracoes);
 
-ocultarindicadores.addEventListener("change", () => {
-    if (ocultarindicadores.checked) {
-        painelTotal.classList.add("oculto");
-        painelPendings.classList.add("oculto");
-        painelCompleteds.classList.add("oculto");
-    } else {
-        painelTotal.classList.remove("oculto");
-        painelPendings.classList.remove("oculto");
-        painelCompleteds.classList.remove("oculto");
-    }
-})
+
+// LOCAL STORAGE 
+
+function salvarTarefas(lista) {
+    localStorage.setItem("lista", JSON.stringify(lista));
+}
+
+
+
+function recuperarTarefas() {
+    const listaSalva = localStorage.getItem("lista");
+
+    if (listaSalva) {
+        const listObject = JSON.parse(listaSalva);
+
+        listaTarefas.length = 0;
+        listaTarefas.push(...listObject);
+    } 
+}
+
+
+function salvarConfiguracoes() {
+
+    localStorage.setItem("ConfirmarExclusao", JSON.stringify(confirmarExclusao.checked));
+    localStorage.setItem("OcultarConcluidas", JSON.stringify(ocultarConcluidas.checked));
+    localStorage.setItem("OcultarIndicadores", JSON.stringify(ocultarindicadores.checked));
+
+    botoesTema.forEach((botao) => {
+        if(botao.classList.contains("selecionado")) {
+            const temaEscolhido = botao;
+
+            localStorage.setItem("TemaEscolhido", (temaEscolhido.dataset.tema));
+        }
+    })
+}   
+
+// salvarConfiguracoes()
+
+// localStorage.clear()
+
+function carregarConfigurações() {
+    const opcaoConfirmarExclusao = localStorage.getItem("ConfirmarExclusao");
+    const opcaoOcultarConcluidas = localStorage.getItem("OcultarConcluidas");
+    const opcaoOcultarindicadores = localStorage.getItem("OcultarIndicadores");
+    const opcaoTema = localStorage.getItem("TemaEscolhido");
+
+
+    const confirmarExclusaoSalva = JSON.parse(opcaoConfirmarExclusao) ?? true;
+    const ocultarConcluidasSalva = JSON.parse(opcaoOcultarConcluidas) ?? false;
+    const ocultarindicadoresSalva = JSON.parse (opcaoOcultarindicadores) ?? false;
+    const temaAtual = opcaoTema ?? "escuro";
+
+    aplicarTema(temaAtual);
+
+    confirmarExclusao.checked = confirmarExclusaoSalva;
+    ocultarConcluidas.checked = ocultarConcluidasSalva;
+    ocultarindicadores.checked = ocultarindicadoresSalva;
+
+    escondePainel();
+}
