@@ -218,7 +218,7 @@ botaoSalvar.addEventListener("click", () => {
         return;
     }
 
-    if (tarefaEmEdicao != null) {
+    if (tarefaEmEdicao) {
         tarefaEmEdicao.descricao = descricaoTarefa.value;
         tarefaEmEdicao.prioridade = prioridadeTarefa.value;
         tarefaEmEdicao.categoria = categoriaTarefa.value;
@@ -315,7 +315,11 @@ fecharJanela(janelaSimOuNao);
 function renderizarTarefas(lista) {
     tarefas.innerHTML = "";
 
-    if (lista.length === 0) {
+    const tarefasVisiveis = lista.filter((tarefa) => {
+        return !(ocultarConcluidas.checked && tarefa.concluida);
+    });
+
+    if (tarefasVisiveis.length === 0) {
         const estadoVazio = document.createElement("div");
         estadoVazio.classList.add("estado-vazio");
 
@@ -334,12 +338,7 @@ function renderizarTarefas(lista) {
         return;
     }
 
-    for(let i = 0; i < lista.length; i++) {
-        const tarefaAtual = lista[i];
-
-        if ( ocultarConcluidas.checked && tarefaAtual.concluida) {
-            continue;
-        }
+    for(const tarefaAtual of tarefasVisiveis) {
 
         const novoItem = document.createElement("li"); // LISTA
         novoItem.classList.add("item-tarefa");
@@ -383,7 +382,7 @@ function renderizarTarefas(lista) {
             categoriaTarefa.value =  tarefaAtual.categoria;
 
             janelaAdd.showModal();
-        })
+        });
 
         const botaoLixeira = document.createElement("button"); // BUTTON LIXEIRA
         botaoLixeira.type = "button";
@@ -406,7 +405,7 @@ function renderizarTarefas(lista) {
             } else {
                 janelaSimOuNao.showModal();
             }
-        })
+        });
 
         const iconeLixeira = document.createElement("i"); // ICONE LIXEIRA
         iconeLixeira.classList.add("fa-regular", "fa-trash-can");
@@ -430,7 +429,7 @@ function renderizarTarefas(lista) {
 
         tarefas.appendChild(novoItem);
     }
-}
+};
 
 
 janelaAdd.addEventListener("close" , () => {
